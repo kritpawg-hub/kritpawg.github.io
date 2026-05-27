@@ -134,6 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="absolute inset-0 bg-gradient-to-tr from-primary-action-blue/20 to-purple-900/10 flex items-center justify-center p-6">
               <i class="fa-solid ${proj.id === 'wansom' ? 'fa-leaf' : proj.id === 'resume-builder' ? 'fa-address-card' : 'fa-chart-line'} text-primary-action-blue/40 text-6xl"></i>
             </div>
+            ${proj.image ? `<img src="${proj.image}" alt="${proj.title}" class="project-thumbnail absolute inset-0 w-full h-full object-cover">` : ''}
             <div class="project-overlay">
               <span class="text-[9px] font-bold text-white uppercase tracking-widest bg-primary-action-blue px-3 py-1 rounded-full mb-1">${proj.categoryName}</span>
             </div>

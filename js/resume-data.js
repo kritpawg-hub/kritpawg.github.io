@@ -14,7 +14,7 @@ const RESUME_DATA = {
     github: "https://github.com/kritpawg-hub",
     linkedin: "https://www.linkedin.com/in/puriphan-sawatudomphon",
     web3forms_key: "YOUR_WEB3FORMS_ACCESS_KEY", // Default placeholder for dual-mode form
-    bio: "Passionate Computer Engineering student at KMITL with a focus on building high-performance, user-centric web applications and AI-driven solutions. Highly proficient in JavaScript, React, Next.js, and Python, with a strong foundation in Object-Oriented Programming (OOP) and Software Architecture. Specializes in transforming complex analytical problems into beautiful, interactive, and responsive digital experiences."
+    bio: "Aspiring Computer Engineering graduate from KMITL with a strong foundation in full-stack web development and AI applications. Highly motivated to apply academic project experience in React, Next.js, and Python. Proven ability to build complex coursework systems and award-winning capstone projects like WanSom Leaf Diagnostics. Ready to bring fresh perspectives, fast learning capabilities, and solid OOP engineering principles to a software engineering team."
   },
   
   typewriter: [
@@ -26,25 +26,37 @@ const RESUME_DATA = {
 
   experience: [
     {
-      role: "Software Engineering Intern",
-      company: "Sertis Co., Ltd.",
-      location: "Bangkok, Thailand",
-      period: "June 2025 - August 2025",
+      role: "Lead Developer (Academic Capstone)",
+      company: "WanSom AI Diagnostics Project",
+      location: "KMITL, Bangkok",
+      period: "August 2025 - Present",
       bullets: [
-        "Partnered with senior engineers to design and implement interactive data dashboards using React and TypeScript, improving user data-exploration speeds by 35%.",
-        "Wrote comprehensive frontend and backend unit/integration tests with Jest and Cypress, elevating coverage of core service modules to 94%.",
-        "Optimized SQL database query indexing in PostgreSQL, reducing query latency of high-frequency analytics endpoints by 20%."
+        "Architected and built the entire user interface and integrated the TensorFlow.js neural network client-side scanning engine.",
+        "Engineered GPU acceleration for neural network classification, achieving an inference speed of under 120ms on mobile browsers.",
+        "Implemented offline-first capabilities using Service Workers and IndexedDB, enabling farmers to perform diagnoses in remote fields without internet connection.",
+        "Won 'Best Innovation Award' at the KMITL Computer Engineering Capstone Showcase."
       ]
     },
     {
-      role: "Freelance Full-Stack Developer",
-      company: "Self-Employed",
-      location: "Bangkok, Thailand",
-      period: "Jan 2023 - Present",
+      role: "Full-Stack Developer (Coursework Projects)",
+      company: "KMITL Computer Engineering Labs",
+      location: "KMITL, Bangkok",
+      period: "2023 - 2025",
       bullets: [
-        "Designed and developed 5+ responsive websites and landing pages for SME businesses, focusing on visual excellence, rapid load times, and custom micro-interactions.",
-        "Architected bespoke content management dashboards using Node.js/Express and MongoDB, decreasing clients' content updates turn-around time by 50%.",
-        "Integrated secure payment gateways (Stripe, PromptPay API) and optimized page assets to score 98+ on Google Lighthouse audits."
+        "Developed 'Telemetry Analytics Engine', a real-time server health and WebSocket telemetry visualizer featuring a custom canvas-based chart renderer.",
+        "Designed and implemented distributed database schemas using PostgreSQL and MongoDB for class projects, focusing on query optimization and index design.",
+        "Built multiple OOP applications in Java and Python, applying strict architectural patterns (MVC, Singleton, Factory) and software testing standards."
+      ]
+    },
+    {
+      role: "Active Member & Organizer",
+      company: "KMITL Computer Engineering Club",
+      location: "KMITL, Bangkok",
+      period: "2022 - Present",
+      bullets: [
+        "Participated in multiple hackathons (KMITL Hackathon, TechJam) developing rapid prototypes within 48-hour time limits.",
+        "Co-organized workshops teaching basic web development (HTML, CSS, JS) and Git fundamentals to over 100 first-year engineering students.",
+        "Collaborated with peers in git-based team environments, managing pull requests, code reviews, and project releases."
       ]
     }
   ],

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Puriphan Sawatudomphon | Portfolio & Resume</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Portfolio of Puriphan Sawatudomphon - Computer Engineering senior at KMITL and Full-Stack Software Engineer. View interactive projects, skills, experience, and download resume PDF.">
+  <meta name="keywords" content="Puriphan Sawatudomphon, Portfolio, Resume, KMITL, Computer Engineering, Software Engineer, Full-Stack Developer, Next.js, AI Diagnostics, Thailand">
+  <meta name="author" content="Puriphan Sawatudomphon">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Puriphan Sawatudomphon | Portfolio & Resume">
+  <meta property="og:description" content="Portfolio of Puriphan Sawatudomphon - Computer Engineering senior at KMITL and Full-Stack Software Engineer.">
+  <meta property="og:url" content="https://kritpawg-hub.github.io/">
+  <meta property="og:image" content="images.jpg">
+  
+  <!-- Google Fonts (Plus Jakarta Sans & Outfit) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="bg-neutral-lightest dark:bg-neutral-dark-deep text-text-dominant dark:text-neutral-lightest transition-colors duration-300 antialiased font-sans">
+
+  <!-- ================= SKELETON LOADER OVERLAY ================= -->
+  <div id="loader" class="fixed inset-0 z-[9999] bg-neutral-lightest dark:bg-neutral-dark-deep flex flex-col justify-center items-center transition-opacity duration-500">
+    <div class="w-20 h-20 relative flex items-center justify-center">
+      <div class="absolute w-full h-full border-4 border-surface-light dark:border-neutral-dark-medium rounded-full"></div>
+      <div class="absolute w-full h-full border-4 border-t-primary-action-blue border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+      <i class="fa-solid fa-code text-primary-action-blue text-2xl animate-pulse"></i>
+    </div>
+    <p class="mt-6 text-sm font-medium text-text-secondary dark:text-text-tertiary tracking-wider uppercase animate-pulse">Initializing Portal</p>
+  </div>
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header id="site-header" class="fixed top-0 left-0 w-full z-50 border-b border-implicit dark:border-neutral-dark-medium backdrop-blur-md bg-navigation-surface dark:bg-neutral-dark-medium/80 transition-all duration-300 h-11 md:h-14">
+    <div class="max-w-[1262px] mx-auto px-4 md:px-8 h-full flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" id="nav-logo" class="flex items-center gap-2 font-display font-semibold text-base md:text-lg tracking-tight hover:opacity-80 transition-opacity">
+        <span class="text-primary-action-blue font-bold">&lt;</span>
+        <span>puriphan.s</span>
+        <span class="text-primary-action-blue font-bold">/&gt;</span>
+      </a>
+      
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-6" aria-label="Main Navigation">
+        <a href="#about" class="nav-link text-text-secondary dark:text-text-tertiary font-medium hover:text-primary-action-blue transition-colors text-sm py-1">About</a>
+        <a href="#experience" class="nav-link text-text-secondary dark:text-text-tertiary font-medium hover:text-primary-action-blue transition-colors text-sm py-1">Experience</a>
+        <a href="#education" class="nav-link text-text-secondary dark:text-text-tertiary font-medium hover:text-primary-action-blue transition-colors text-sm py-1">Education</a>
+        <a href="#skills" class="nav-link text-text-secondary dark:text-text-tertiary font-medium hover:text-primary-action-blue transition-colors text-sm py-1">Skills</a>
+        <a href="#projects" class="nav-link text-text-secondary dark:text-text-tertiary font-medium hover:text-primary-action-blue transition-colors text-sm py-1">Projects</a>
+        <a href="#contact" class="nav-link text-text-secondary dark:text-text-tertiary font-medium hover:text-primary-action-blue transition-colors text-sm py-1">Contact</a>
+      </nav>
+
+      <!-- Utilities (Theme Toggle & Hamburger) -->
+      <div class="flex items-center gap-2 md:gap-4">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="w-8 h-8 rounded-full border border-surface-light dark:border-neutral-dark-medium flex items-center justify-center hover:bg-surface-light/50 dark:hover:bg-neutral-dark-medium/50 text-text-dominant dark:text-neutral-lightest transition-all" aria-label="Toggle theme mode">
+          <i class="fa-solid fa-moon dark:hidden text-sm"></i>
+          <i class="fa-solid fa-sun hidden dark:block text-sm text-amber-400"></i>
+        </button>
+
+        <!-- PDF Resume Print Button -->
+        <button onclick="window.print()" class="hidden md:flex h-8 px-4 rounded-full border border-primary-action-blue hover:bg-primary-action-blue/5 text-primary-action-blue font-medium items-center justify-center text-xs tracking-tight transition-all" aria-label="Print Resume">
+          <i class="fa-solid fa-print mr-2"></i> Print PDF
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobile-menu-btn" class="md:hidden w-8 h-8 flex items-center justify-center text-text-dominant dark:text-neutral-lightest focus:outline-none" aria-label="Open mobile navigation drawer" aria-expanded="false">
+          <div class="hamburger-box relative w-5 h-4">
+            <span class="hamburger-inner absolute w-5 h-[2px] bg-text-dominant dark:bg-neutral-lightest rounded transition-all duration-300 top-0 left-0"></span>
+            <span class="hamburger-inner absolute w-5 h-[2px] bg-text-dominant dark:bg-neutral-lightest rounded transition-all duration-300 top-[7px] left-0"></span>
+            <span class="hamburger-inner absolute w-5 h-[2px] bg-text-dominant dark:bg-neutral-lightest rounded transition-all duration-300 top-14 left-0" style="top:14px;"></span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE SLIDING DRAWER ================= -->
+  <div id="mobile-drawer" class="fixed inset-y-0 right-0 w-64 z-[40] bg-neutral-lightest/95 dark:bg-neutral-dark-deep/95 backdrop-blur-lg border-l border-surface-light dark:border-neutral-dark-medium flex flex-col justify-between p-6 transform translate-x-full transition-transform duration-300 md:hidden">
+    <div class="flex flex-col gap-6 mt-16">
+      <h3 class="font-display font-semibold text-xs tracking-wider uppercase text-text-tertiary">Navigation</h3>
+      <nav class="flex flex-col gap-4" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link text-lg font-semibold text-text-secondary dark:text-text-tertiary hover:text-primary-action-blue py-1 transition-colors">About</a>
+        <a href="#experience" class="mobile-nav-link text-lg font-semibold text-text-secondary dark:text-text-tertiary hover:text-primary-action-blue py-1 transition-colors">Experience</a>
+        <a href="#education" class="mobile-nav-link text-lg font-semibold text-text-secondary dark:text-text-tertiary hover:text-primary-action-blue py-1 transition-colors">Education</a>
+        <a href="#skills" class="mobile-nav-link text-lg font-semibold text-text-secondary dark:text-text-tertiary hover:text-primary-action-blue py-1 transition-colors">Skills</a>
+        <a href="#projects" class="mobile-nav-link text-lg font-semibold text-text-secondary dark:text-text-tertiary hover:text-primary-action-blue py-1 transition-colors">Projects</a>
+        <a href="#contact" class="mobile-nav-link text-lg font-semibold text-text-secondary dark:text-text-tertiary hover:text-primary-action-blue py-1 transition-colors">Contact</a>
+      </nav>
+    </div>
+    
+    <div class="flex flex-col gap-4 border-t border-surface-light dark:border-neutral-dark-medium pt-6">
+      <button onclick="window.print()" class="w-full h-11 rounded-full border border-primary-action-blue hover:bg-primary-action-blue/5 text-primary-action-blue font-medium flex items-center justify-center text-sm transition-all">
+        <i class="fa-solid fa-print mr-2"></i> Print CV PDF
+      </button>
+      <p class="text-[10px] text-center text-text-tertiary">© 2026 Puriphan Sawatudomphon</p>
+    </div>
+  </div>
+  
+  <!-- Backdrop for mobile drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-30 bg-black/40 hidden backdrop-blur-sm md:hidden"></div>
+
+  <!-- ================= MAIN WEB PORTAL CONTAINER ================= -->
+  <main class="max-w-[1262px] mx-auto px-4 md:px-8 pt-16 md:pt-24 pb-16">
+
+    <!-- ================= HERO LANDING SECTION ================= -->
+    <section id="hero" class="min-h-[calc(100vh-120px)] flex flex-col justify-center py-8 md:py-16 reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Headline & Summary -->
+        <div class="lg:col-span-7 flex flex-col items-start text-left order-2 lg:order-1">
+          <span class="eyebrow text-primary-action-blue font-semibold tracking-wider uppercase mb-3">Welcome to my portal</span>
+          
+          <h1 class="font-display font-bold text-3xl md:text-5xl lg:text-6xl tracking-tight leading-[1.1] mb-4">
+            Hi, I'm <span class="text-gradient font-extrabold" id="hero-name">Loading...</span>
+          </h1>
+          
+          <!-- Dynamic Typewriter Box -->
+          <div class="typewriter-box flex items-center gap-2 h-10 md:h-12 mb-6 overflow-hidden">
+            <span class="font-mono text-base md:text-xl text-primary-action-blue font-semibold">&gt;</span>
+            <span id="typewriter-text" class="font-display font-medium text-base md:text-xl text-text-secondary dark:text-text-tertiary"></span>
+            <span class="typewriter-cursor w-[2px] h-5 md:h-6 bg-primary-action-blue animate-pulse"></span>
+          </div>
+
+          <p id="hero-bio" class="text-text-secondary dark:text-text-tertiary text-base md:text-lg leading-relaxed max-w-xl mb-8">
+            <!-- Dynamically populated -->
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-4 items-center">
+            <a href="#projects" class="btn-primary h-11 px-6 rounded-full bg-primary-action-blue hover:bg-primary-blue-hover text-white flex items-center justify-center font-medium shadow-sm transition-all duration-200">
+              Explore Projects <i class="fa-solid fa-arrow-right ml-2 text-xs"></i>
+            </a>
+            <a href="#contact" class="btn-secondary h-11 px-6 rounded-full border border-primary-action-blue hover:bg-primary-action-blue/5 text-primary-action-blue flex items-center justify-center font-medium transition-all duration-200">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Sleek Profile Avatar Column -->
+        <div class="lg:col-span-5 flex justify-center order-1 lg:order-2">
+          <div class="relative w-64 h-64 md:w-80 md:h-80 group">
+            <!-- Glass background glow rings -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-primary-action-blue/30 to-purple-600/30 rounded-full blur-2xl group-hover:scale-105 transition-transform duration-500 opacity-60 dark:opacity-40"></div>
+            <!-- Glass card container wrapping image -->
+            <div class="relative w-full h-full rounded-full p-[2px] bg-gradient-to-tr from-primary-action-blue/40 to-surface-light dark:to-neutral-dark-medium overflow-hidden shadow-xl aspect-square">
+              <img id="profile-avatar" src="images.jpg" alt="Puriphan Sawatudomphon Avatar" class="w-full h-full object-cover rounded-full filter grayscale hover:grayscale-0 transition-all duration-700 ease-in-out scale-100 hover:scale-105">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-t border-surface-light dark:border-neutral-dark-medium/30 my-8">
+
+    <!-- ================= BIO ABOUT SECTION ================= -->
+    <section id="about" class="py-12 reveal">
+      <div class="text-left mb-8 md:mb-12">
+        <span class="eyebrow text-text-tertiary">01 / Profile Overview</span>
+        <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mt-1">About Me</h2>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+        <!-- Interactive Card with detailed metrics -->
+        <div class="md:col-span-4 bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 p-6 shadow-sm transition-all flex flex-col justify-between">
+          <div class="flex flex-col gap-4">
+            <h3 class="font-display font-semibold text-lg text-primary-action-blue">Personal Specs</h3>
+            
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-graduation-cap text-text-tertiary w-5"></i>
+              <div>
+                <p class="text-[10px] text-text-tertiary uppercase tracking-wider font-semibold">Institute</p>
+                <p class="text-sm font-medium">KMITL, Ladkrabang</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-map-pin text-text-tertiary w-5"></i>
+              <div>
+                <p class="text-[10px] text-text-tertiary uppercase tracking-wider font-semibold">Base Location</p>
+                <p class="text-sm font-medium">Bangkok, Thailand</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-text-tertiary w-5"></i>
+              <div>
+                <p class="text-[10px] text-text-tertiary uppercase tracking-wider font-semibold">Email Link</p>
+                <a href="mailto:puriphan.sawatudomphon@gmail.com" id="profile-email-link" class="text-sm font-semibold text-primary-action-blue hover:underline">Loading...</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 mt-8 border-t border-surface-light dark:border-neutral-dark-medium/30 pt-4">
+            <a href="https://github.com/kritpawg-hub" id="profile-github" target="_blank" class="w-8 h-8 rounded-full border border-surface-light dark:border-neutral-dark-medium flex items-center justify-center hover:text-primary-action-blue hover:border-primary-action-blue transition-all" aria-label="GitHub Profile">
+              <i class="fa-brands fa-github text-sm"></i>
+            </a>
+            <a href="#" id="profile-linkedin" target="_blank" class="w-8 h-8 rounded-full border border-surface-light dark:border-neutral-dark-medium flex items-center justify-center hover:text-primary-action-blue hover:border-primary-action-blue transition-all" aria-label="LinkedIn Profile">
+              <i class="fa-brands fa-linkedin-in text-sm"></i>
+            </a>
+            <a href="tel:+66826505029" id="profile-phone" class="w-8 h-8 rounded-full border border-surface-light dark:border-neutral-dark-medium flex items-center justify-center hover:text-primary-action-blue hover:border-primary-action-blue transition-all" aria-label="Phone Call">
+              <i class="fa-solid fa-phone text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Rich Summary & Core Philosophy -->
+        <div class="md:col-span-8 flex flex-col justify-center">
+          <h3 class="font-display font-semibold text-xl md:text-2xl tracking-tight mb-4">Driving Innovation with Code & Engineering</h3>
+          <p id="about-long-bio" class="text-text-secondary dark:text-text-tertiary text-base md:text-lg leading-relaxed mb-6">
+            <!-- Dynamically populated -->
+          </p>
+          <div class="grid grid-cols-2 gap-4 border-t border-surface-light dark:border-neutral-dark-medium/30 pt-6">
+            <div>
+              <p class="text-3xl font-extrabold text-primary-action-blue font-display">4+</p>
+              <p class="text-xs text-text-tertiary mt-1">Years Coding & Software Experiments</p>
+            </div>
+            <div>
+              <p class="text-3xl font-extrabold text-primary-action-blue font-display">94.2%</p>
+              <p class="text-xs text-text-tertiary mt-1">WanSom Leaf Scan Diagnostic Accuracy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-t border-surface-light dark:border-neutral-dark-medium/30 my-8">
+
+    <!-- ================= EXPERIENCE SECTION (TIMELINE) ================= -->
+    <section id="experience" class="py-12 reveal">
+      <div class="text-left mb-8 md:mb-12">
+        <span class="eyebrow text-text-tertiary">02 / Professional Journey</span>
+        <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mt-1">Work History</h2>
+      </div>
+
+      <!-- Timeline wrapper -->
+      <div class="relative pl-6 md:pl-8 border-l-2 border-surface-light dark:border-neutral-dark-medium flex flex-col gap-10" id="experience-timeline">
+        <!-- Dynamically Hydrated -->
+      </div>
+    </section>
+
+    <hr class="border-t border-surface-light dark:border-neutral-dark-medium/30 my-8">
+
+    <!-- ================= EDUCATION SECTION ================= -->
+    <section id="education" class="py-12 reveal">
+      <div class="text-left mb-8 md:mb-12">
+        <span class="eyebrow text-text-tertiary">03 / Qualifications</span>
+        <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mt-1">Education Background</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="education-grid">
+        <!-- Dynamically Hydrated -->
+      </div>
+    </section>
+
+    <hr class="border-t border-surface-light dark:border-neutral-dark-medium/30 my-8">
+
+    <!-- ================= SKILLS SECTION ================= -->
+    <section id="skills" class="py-12 reveal">
+      <div class="text-left mb-8 md:mb-12">
+        <span class="eyebrow text-text-tertiary">04 / Core Competencies</span>
+        <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mt-1">Skills & Technical Toolkit</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Languages Skills Column -->
+        <div class="bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-6 border-b border-surface-light dark:border-neutral-dark-medium/30 pb-3">
+            <i class="fa-solid fa-terminal text-primary-action-blue text-sm"></i>
+            <h3 class="font-display font-semibold text-base">Languages</h3>
+          </div>
+          <div class="flex flex-col gap-5" id="skills-languages">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Frameworks Column -->
+        <div class="bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-6 border-b border-surface-light dark:border-neutral-dark-medium/30 pb-3">
+            <i class="fa-solid fa-cubes text-primary-action-blue text-sm"></i>
+            <h3 class="font-display font-semibold text-base">Libraries & Frameworks</h3>
+          </div>
+          <div class="flex flex-col gap-5" id="skills-frameworks">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Tools & Databases Column -->
+        <div class="bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 p-6 shadow-sm">
+          <div class="flex items-center gap-2 mb-6 border-b border-surface-light dark:border-neutral-dark-medium/30 pb-3">
+            <i class="fa-solid fa-sliders text-primary-action-blue text-sm"></i>
+            <h3 class="font-display font-semibold text-base">Tools & Databases</h3>
+          </div>
+          <div class="flex flex-col gap-5" id="skills-tools">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-t border-surface-light dark:border-neutral-dark-medium/30 my-8">
+
+    <!-- ================= PROJECTS FEATURE SECTION ================= -->
+    <section id="projects" class="py-12 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-12">
+        <div class="text-left">
+          <span class="eyebrow text-text-tertiary">05 / Creative Works</span>
+          <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mt-1">Featured Projects</h2>
+        </div>
+        
+        <!-- Filter Tabs -->
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button class="filter-tab active text-xs font-semibold px-4 py-2 rounded-full border border-primary-action-blue bg-primary-action-blue text-white transition-all cursor-pointer" data-filter="all">All Works</button>
+          <button class="filter-tab text-xs font-semibold px-4 py-2 rounded-full border border-surface-light dark:border-neutral-dark-medium text-text-secondary dark:text-text-tertiary hover:border-primary-action-blue hover:text-primary-action-blue transition-all cursor-pointer" data-filter="fullstack">Full-Stack & AI</button>
+          <button class="filter-tab text-xs font-semibold px-4 py-2 rounded-full border border-surface-light dark:border-neutral-dark-medium text-text-secondary dark:text-text-tertiary hover:border-primary-action-blue hover:text-primary-action-blue transition-all cursor-pointer" data-filter="frontend">Creative Frontend</button>
+        </div>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+        <!-- Dynamically Hydrated -->
+      </div>
+    </section>
+
+    <hr class="border-t border-surface-light dark:border-neutral-dark-medium/30 my-8">
+
+    <!-- ================= CONTACT FORM SECTION ================= -->
+    <section id="contact" class="py-12 reveal">
+      <div class="text-left mb-8 md:mb-12">
+        <span class="eyebrow text-text-tertiary">06 / Connect Gateway</span>
+        <h2 class="font-display font-semibold text-2xl md:text-3xl tracking-tight mt-1">Contact Me</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Direct coordinates -->
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <h3 class="font-display font-semibold text-xl tracking-tight mb-2">Let's talk about your next project or internship opportunity!</h3>
+          <p class="text-text-secondary dark:text-text-tertiary text-sm leading-relaxed mb-4">
+            Feel free to submit the contact form, shoot an email directly, or dial my cell. I am currently open for full-time Software Engineer positions, freelance developments, and technical discussions.
+          </p>
+
+          <div class="flex flex-col gap-4">
+            <div class="flex items-start gap-3 bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 p-4">
+              <i class="fa-solid fa-envelope text-primary-action-blue text-sm mt-1"></i>
+              <div>
+                <p class="text-[10px] text-text-tertiary uppercase tracking-wider font-semibold">Direct Email</p>
+                <a href="mailto:puriphan.sawatudomphon@gmail.com" class="text-sm font-semibold hover:underline">puriphan.sawatudomphon@gmail.com</a>
+              </div>
+            </div>
+            
+            <div class="flex items-start gap-3 bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 p-4">
+              <i class="fa-solid fa-phone text-primary-action-blue text-sm mt-1"></i>
+              <div>
+                <p class="text-[10px] text-text-tertiary uppercase tracking-wider font-semibold">Direct Call</p>
+                <a href="tel:+66826505029" class="text-sm font-semibold hover:underline">+66 82-650-5029</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Web3Forms Interactive Form Card -->
+        <div class="lg:col-span-7 bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 p-6 md:p-8 shadow-sm">
+          
+          <!-- Web3Forms API Key Indicator Overlay -->
+          <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-surface-light dark:border-neutral-dark-medium/30 pb-4">
+            <div class="flex items-center gap-2">
+              <span id="key-indicator" class="w-3 h-3 rounded-full bg-amber-500 animate-pulse"></span>
+              <span id="key-status-text" class="text-xs font-semibold uppercase tracking-wider">Demo Mode Active</span>
+            </div>
+            
+            <button id="configure-key-btn" class="text-xs font-bold text-primary-action-blue hover:underline bg-transparent border-none cursor-pointer flex items-center gap-1">
+              <i class="fa-solid fa-key"></i> Set Access Key
+            </button>
+          </div>
+
+          <form id="contact-form" class="flex flex-col gap-4">
+            <!-- Name & Email Inputs -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="form-name" class="form-label text-xs font-bold text-text-secondary dark:text-text-tertiary mb-2 block">Your Name</label>
+                <input type="text" id="form-name" name="name" required placeholder="e.g. John Doe" class="text-input w-full h-11 border border-surface-light dark:border-neutral-dark-medium rounded-lg bg-transparent px-4 text-sm focus:outline-none transition-all">
+              </div>
+              
+              <div>
+                <label for="form-email" class="form-label text-xs font-bold text-text-secondary dark:text-text-tertiary mb-2 block">Email Address</label>
+                <input type="email" id="form-email" name="email" required placeholder="e.g. john@example.com" class="text-input w-full h-11 border border-surface-light dark:border-neutral-dark-medium rounded-lg bg-transparent px-4 text-sm focus:outline-none transition-all">
+              </div>
+            </div>
+
+            <!-- Subject Input -->
+            <div>
+              <label for="form-subject" class="form-label text-xs font-bold text-text-secondary dark:text-text-tertiary mb-2 block">Subject Topic</label>
+              <input type="text" id="form-subject" name="subject" required placeholder="e.g. Collaboration Opportunity" class="text-input w-full h-11 border border-surface-light dark:border-neutral-dark-medium rounded-lg bg-transparent px-4 text-sm focus:outline-none transition-all">
+            </div>
+
+            <!-- Message Textarea -->
+            <div>
+              <label for="form-message" class="form-label text-xs font-bold text-text-secondary dark:text-text-tertiary mb-2 block">Detailed Message</label>
+              <textarea id="form-message" name="message" required rows="5" placeholder="Write details here..." class="text-input w-full border border-surface-light dark:border-neutral-dark-medium rounded-lg bg-transparent p-4 text-sm focus:outline-none transition-all min-h-[120px]"></textarea>
+            </div>
+
+            <!-- Feedback Banner -->
+            <div id="form-feedback" class="hidden p-4 text-xs font-semibold rounded-lg flex items-center gap-2">
+              <!-- Hydrated dynamically -->
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="form-submit-btn" class="btn-primary w-full md:w-auto h-11 px-8 rounded-full bg-primary-action-blue hover:bg-primary-blue-hover text-white flex items-center justify-center font-semibold cursor-pointer tracking-wide transition-all self-end">
+              <span id="btn-text">Submit Message</span>
+              <i class="fa-solid fa-paper-plane ml-2 text-xs" id="btn-icon"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= PORTAL FOOTER ================= -->
+  <footer class="border-t border-surface-light dark:border-neutral-dark-medium/30 py-8 mt-12 bg-neutral-lightest dark:bg-neutral-dark-deep">
+    <div class="max-w-[1262px] mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-tertiary">
+      <p class="font-medium">Designed and crafted by Puriphan Sawatudomphon. Built with pure HSL CSS, ES6, and Web3Forms.</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/kritpawg-hub" target="_blank" class="hover:text-primary-action-blue transition-colors"><i class="fa-brands fa-github text-sm"></i></a>
+        <a href="#" target="_blank" class="hover:text-primary-action-blue transition-colors"><i class="fa-brands fa-linkedin text-sm"></i></a>
+        <span>•</span>
+        <span class="font-mono">v1.2.6-stable</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= DETAILED IMMERSIVE PROJECT POPUP MODAL ================= -->
+  <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <!-- Overlay Backdrop -->
+    <div class="absolute inset-0 bg-neutral-dark-deep/80 backdrop-blur-md transition-opacity duration-300" id="modal-backdrop"></div>
+    
+    <!-- Modal Box Container -->
+    <div class="relative w-full max-w-3xl max-h-[85vh] bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 shadow-2xl flex flex-col overflow-hidden scale-95 transition-transform duration-300">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-surface-light dark:border-neutral-dark-medium/30 p-5 md:px-8 flex-shrink-0">
+        <div>
+          <span id="modal-eyebrow" class="text-[10px] text-primary-action-blue font-bold uppercase tracking-wider"></span>
+          <h3 id="modal-title" class="font-display font-semibold text-lg md:text-xl text-text-dominant dark:text-neutral-lightest"></h3>
+        </div>
+        <button id="close-modal-btn" class="w-8 h-8 rounded-full bg-surface-light/40 dark:bg-neutral-dark-medium/50 flex items-center justify-center hover:bg-surface-light/80 dark:hover:bg-neutral-dark-medium/80 transition-all text-text-secondary dark:text-neutral-lightest focus:outline-none" aria-label="Close Project Modal">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable content) -->
+      <div class="p-6 md:px-8 overflow-y-auto flex-grow flex flex-col gap-6">
+        <!-- Tagline -->
+        <p id="modal-tagline" class="text-sm md:text-base font-semibold text-text-secondary dark:text-text-tertiary leading-relaxed border-l-4 border-primary-action-blue pl-3"></p>
+        
+        <!-- Long description -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs uppercase font-bold tracking-wider text-text-tertiary">Deep Dive Summary</h4>
+          <p id="modal-description" class="text-sm text-text-secondary dark:text-text-tertiary leading-relaxed"></p>
+        </div>
+
+        <!-- Rich Accomplishments Bullet Points -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs uppercase font-bold tracking-wider text-text-tertiary">Key Implementations</h4>
+          <ul id="modal-bullets" class="flex flex-col gap-3">
+            <!-- Dynamically populated -->
+          </ul>
+        </div>
+
+        <!-- Tech tags -->
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs uppercase font-bold tracking-wider text-text-tertiary">Engineered Tech Stack</h4>
+          <div id="modal-tech-tags" class="flex flex-wrap gap-2">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer (External Links) -->
+      <div class="border-t border-surface-light dark:border-neutral-dark-medium/30 p-5 md:px-8 bg-surface-light/10 dark:bg-neutral-dark-medium/20 flex-shrink-0 flex items-center justify-end gap-3">
+        <a id="modal-code-link" target="_blank" class="h-10 px-5 rounded-full border border-surface-light dark:border-neutral-dark-medium hover:border-primary-action-blue hover:text-primary-action-blue text-text-secondary dark:text-neutral-lightest flex items-center justify-center font-medium text-xs transition-all">
+          <i class="fa-brands fa-github mr-2 text-sm"></i> View Source Code
+        </a>
+        <a id="modal-demo-link" target="_blank" class="h-10 px-5 rounded-full bg-primary-action-blue hover:bg-primary-blue-hover text-white flex items-center justify-center font-medium text-xs transition-all">
+          Launch Live App <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-[10px]"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ACCESS KEY CONFIGURATION MODAL (FOR WEB3FORMS DUAL-MODE) ================= -->
+  <div id="key-config-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-neutral-dark-deep/80 backdrop-blur-md transition-opacity duration-300" id="key-modal-backdrop"></div>
+    
+    <div class="relative w-full max-w-md bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 shadow-2xl p-6 flex flex-col scale-95 transition-all">
+      <div class="flex items-center justify-between border-b border-surface-light dark:border-neutral-dark-medium/30 pb-4 mb-4">
+        <h3 class="font-display font-semibold text-base text-text-dominant dark:text-neutral-lightest flex items-center gap-2">
+          <i class="fa-solid fa-key text-primary-action-blue"></i> Web3Forms Access Key
+        </h3>
+        <button id="close-key-modal-btn" class="w-6 h-6 rounded-full bg-surface-light/40 dark:bg-neutral-dark-medium/50 flex items-center justify-center hover:bg-surface-light/80 dark:hover:bg-neutral-dark-medium/80 transition-all text-text-secondary dark:text-neutral-lightest focus:outline-none" aria-label="Close modal">
+          <i class="fa-solid fa-xmark text-xs"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-text-secondary dark:text-text-tertiary leading-relaxed mb-4">
+        Paste a free Web3Forms Access Key below to transition from **Demo Mode** to **Real Delivery Mode**. This will route form submittals directly to your real email inbox!
+      </p>
+
+      <div class="mb-4">
+        <label for="modal-key-input" class="form-label text-xs font-bold text-text-secondary dark:text-text-tertiary mb-2 block">Access Key String</label>
+        <input type="text" id="modal-key-input" placeholder="e.g. 5d576a8d-2947-4952-b13c-..." class="text-input w-full h-11 border border-surface-light dark:border-neutral-dark-medium rounded-lg bg-transparent px-4 text-sm focus:outline-none transition-all">
+      </div>
+
+      <div class="flex items-center justify-end gap-2">
+        <button id="clear-key-btn" class="h-9 px-4 rounded-full text-xs font-semibold border border-rose-500 hover:bg-rose-500/5 text-rose-500 transition-all cursor-pointer">
+          Reset to Demo
+        </button>
+        <button id="save-key-btn" class="h-9 px-5 rounded-full text-xs font-semibold bg-primary-action-blue hover:bg-primary-blue-hover text-white transition-all cursor-pointer">
+          Apply Key
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WEB3FORMS INTERACTIVE DEMO ALERT / GUIDE MODAL ================= -->
+  <div id="demo-alert-modal" class="fixed inset-0 z-[101] hidden items-center justify-center p-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-neutral-dark-deep/85 backdrop-blur-md" id="demo-modal-backdrop"></div>
+    
+    <div class="relative w-full max-w-lg bg-white dark:bg-neutral-dark-medium border border-surface-light dark:border-neutral-dark-medium/50 shadow-2xl p-6 md:p-8 flex flex-col scale-95 transition-all max-h-[90vh] overflow-y-auto">
+      
+      <!-- Header icon & status -->
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 bg-amber-500/10 dark:bg-amber-500/20 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-3">
+          <i class="fa-solid fa-circle-info text-2xl"></i>
+        </div>
+        <span class="text-[10px] text-amber-500 font-bold uppercase tracking-widest">Portal Demonstration</span>
+        <h3 class="font-display font-semibold text-lg md:text-xl text-text-dominant dark:text-neutral-lightest mt-1">Form Submitted successfully! (Demo Mode)</h3>
+      </div>
+
+      <!-- Simulated email data cards -->
+      <div class="bg-surface-light/40 dark:bg-neutral-dark-medium/40 border border-surface-light dark:border-neutral-dark-medium/30 p-4 rounded-lg mb-6">
+        <h4 class="text-xs uppercase font-bold tracking-wider text-text-tertiary mb-3 flex items-center justify-between">
+          <span>Simulated Sent Data Package</span>
+          <span class="text-[9px] bg-primary-action-blue/10 dark:bg-primary-action-blue/20 text-primary-action-blue px-2 py-0.5 rounded-full font-mono">JSON</span>
+        </h4>
+        <div class="flex flex-col gap-2 font-mono text-xs text-text-secondary dark:text-text-tertiary">
+          <p><span class="text-primary-action-blue font-semibold">sender_name:</span> <span id="demo-data-name" class="font-sans font-medium text-text-dominant dark:text-neutral-lightest"></span></p>
+          <p><span class="text-primary-action-blue font-semibold">sender_email:</span> <span id="demo-data-email" class="font-sans font-medium text-text-dominant dark:text-neutral-lightest"></span></p>
+          <p><span class="text-primary-action-blue font-semibold">subject_topic:</span> <span id="demo-data-subject" class="font-sans font-medium text-text-dominant dark:text-neutral-lightest"></span></p>
+          <p class="border-t border-surface-light dark:border-neutral-dark-medium/30 pt-2 mt-2"><span class="text-primary-action-blue font-semibold">message:</span></p>
+          <p id="demo-data-message" class="font-sans text-xs italic bg-white dark:bg-neutral-dark-deep border border-surface-light dark:border-neutral-dark-medium/30 p-3 rounded mt-1"></p>
+        </div>
+      </div>
+
+      <!-- Real Delivery Guide steps -->
+      <div class="border-t border-surface-light dark:border-neutral-dark-medium/30 pt-5">
+        <h4 class="text-xs uppercase font-bold tracking-wider text-text-dominant dark:text-neutral-lightest mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-rocket text-primary-action-blue text-xs"></i> How to receive real emails:
+        </h4>
+        <ol class="flex flex-col gap-3 text-xs text-text-secondary dark:text-text-tertiary pl-4 list-decimal">
+          <li>Visit the free email forms service at <a href="https://web3forms.com" target="_blank" class="text-primary-action-blue font-semibold hover:underline">web3forms.com</a></li>
+          <li>Enter your target email address in their landing field and generate a free API access key.</li>
+          <li>Copy the key received in your inbox.</li>
+          <li>Click the **"Set Access Key"** button in this contact panel, paste your key, and save!</li>
+        </ol>
+      </div>
+
+      <!-- Acknowledge Button -->
+      <button id="close-demo-alert-btn" class="btn-primary mt-6 w-full h-11 rounded-full bg-primary-action-blue hover:bg-primary-blue-hover text-white flex items-center justify-center font-semibold cursor-pointer">
+        Acknowledge & Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Main JavaScript App Controller -->
+  <script src="js/resume-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
